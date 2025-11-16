@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+    <link rel="stylesheet" href="Styles.css">
+    <title>ICTWEB skills project - Book Management</title>
+  </head>
+  <body>
+	<div class="container">
+		<h2>ICTWEB skills project</h2>
+		
+	</div>  
+	<div class="d-flex justify-content-center form-container">
+        
+		<form class="px-5" style="max-width: 500px; width: 100%;" onsubmit="return validateForm(event)" novalidate>
+            <h2 class="text-center mb-4">Return</h2>
+        
+            <div class="mb-3">
+                <label for="bookTitle" class="form-label">Book Title</label>
+                <input type="text" class="form-control form-control-lg" id="bookTitle" placeholder="Book Title" required>
+                <span style="color:red" id="titleError"></span>
+            </div>
+            
+            <div class="mb-3">
+                <label for="author" class="form-label">Author</label>
+                <input type="text" class="form-control form-control-lg" id="author" placeholder="Author" required>
+                <span style="color:red" id="authorError"></span>
+            </div>
+            
+            <div class="mb-3">
+                <label for="publisher" class="form-label">Publisher</label>
+                <input type="text" class="form-control form-control-lg" id="publisher" placeholder="Publisher" required>
+                <span style="color:red" id="publisherError"></span>
+            </div>
+            
+            <div class="mb-3">
+                <label for="language" class="form-label">Language</label>
+                <select class="form-control form-control-lg select-padding" id="language" required>
+                    <option value="">Select Language</option>
+                    <option value="English">English</option>
+                    <option value="French">French</option>
+                    <option value="German">German</option>
+                    <option value="Mandarin">Mandarin</option>
+                    <option value="Japanese">Japanese</option>
+                    <option value="Russian">Russian</option>
+                    <option value="Other">Other</option>
+                </select>
+                <span style="color:red" id="languageError"></span>
+            </div>
+            
+            <div class="mb-3">
+                <label for="category" class="form-label">Category</label>
+                <select class="form-control form-control-lg select-padding" id="category" required>
+                    <option value="">Select Category</option>
+                    <option value="Fiction">Fiction</option>
+                    <option value="Non-Fiction">Non-Fiction</option>
+                    <option value="Reference">Reference</option>
+                </select>
+                <span style="color:red" id="categoryError"></span>
+            </div>
+            
+            <div class="mb-5">
+                <label for="borrowingStats" class="form-label">Borrowing Status</label>
+                <select class="form-control form-control-lg select-padding" id="borrowingStats" required>
+                    <option value="">Select Status</option>
+                    <option value="On loan">On loan</option>
+                    <option value="Available for loan">Available for loan</option>
+                    <option value="Deleted">Deleted</option>
+                </select>
+                <span style="color:red" id="statsError"></span>
+            </div>
+            
+            <div class="d-grid my-3">
+                <button type="submit" class="btn btn-primary btn-lg btn-block">Save</button>
+            </div>
+            
+            <div class="d-grid my-3" id="returnButtonContainer" style="display: none;">
+                <button type="button" class="btn btn-success btn-lg btn-block" onclick="returnBook()">Return Book</button>
+            </div>
+        </form>
+    </div>
+          
+
+	 <!-- Add event listener for borrowing status change -->
+	<script>
+				document.addEventListener('DOMContentLoaded', function() {
+					const borrowingStats = document.getElementById('borrowingStats');
+					const returnButtonContainer = document.getElementById('returnButtonContainer');
+					
+					// Check initial status
+					if (borrowingStats.value === 'On loan') {
+						returnButtonContainer.style.display = 'block';
+					}
+					
+					// Add change event listener
+					borrowingStats.addEventListener('change', function() {
+						if (this.value === 'On loan') {
+							returnButtonContainer.style.display = 'block';
+						} else {
+							returnButtonContainer.style.display = 'none';
+						}
+					});
+				});
+				
+				function returnBook() {
+					alert('Book returned successfully!');
+					// Here you would typically update the database or perform other actions
+					// For now, we'll just show a success message
+				}
+	</script>
+
+	<!-- javascript for custom form validation -->
+	<script>
+			function validateForm(event) {
+				event.preventDefault();
+				
+				const BookTitle = document.getElementById("bookTitle");
+				const Author = document.getElementById("author");
+				const Publisher = document.getElementById("publisher");
+				const Language = document.getElementById("language");
+				const Category = document.getElementById("category");
+				const BorrowingStats = document.getElementById("borrowingStats");
+				
+				const textregex = /^[a-zA-Z\s]+$/;
+				
+				let isValid = true;
+			
+				// Book Title validation
+				if (BookTitle.value == "") {
+					document.getElementById("titleError").innerHTML = "* Book Title Required";
+					isValid = false;
+				} else if (!textregex.test(BookTitle.value)) {
+					document.getElementById("titleError").innerHTML = "Book Title can only contain alphabetic characters";
+					isValid = false;
+				} else if (BookTitle.value.length > 30) {
+					document.getElementById("titleError").innerHTML = "Book Title cannot exceed 30 characters";
+					isValid = false;
+				} else {
+					document.getElementById("titleError").innerHTML = "";
+				}
+
+				// Author validation
+				if (Author.value == "") {
+					document.getElementById("authorError").innerHTML = "* Author Required";
+					isValid = false;
+				} else if (!textregex.test(Author.value)) {
+					document.getElementById("authorError").innerHTML = "Author can only contain alphabetic characters";
+					isValid = false;
+				} else if (Author.value.length > 30) {
+					document.getElementById("authorError").innerHTML = "Author cannot exceed 30 characters";
+					isValid = false;
+				} else {
+					document.getElementById("authorError").innerHTML = "";
+				}
+
+				// Publisher validation
+				if (Publisher.value == "") {
+					document.getElementById("publisherError").innerHTML = "* Publisher Required";
+					isValid = false;
+				} else if (!textregex.test(Publisher.value)) {
+					document.getElementById("publisherError").innerHTML = "Publisher can only contain alphabetic characters";
+					isValid = false;
+				} else if (Publisher.value.length > 30) {
+					document.getElementById("publisherError").innerHTML = "Publisher cannot exceed 30 characters";
+					isValid = false;
+				} else {
+					document.getElementById("publisherError").innerHTML = "";
+				}
+			
+				// Language validation
+				if (Language.value == "") {
+					document.getElementById("languageError").innerHTML = "* Language Required";
+					isValid = false;
+				} else {
+					document.getElementById("languageError").innerHTML = "";
+				}
+
+				// Category validation
+				if (Category.value == "") {
+					document.getElementById("categoryError").innerHTML = "* Category Required";
+					isValid = false;
+				} else {
+					document.getElementById("categoryError").innerHTML = "";
+				}
+
+				// Borrowing Status validation
+				if (BorrowingStats.value == "") {
+					document.getElementById("statsError").innerHTML = "* Borrowing Status Required";
+					isValid = false;
+				} else {
+					document.getElementById("statsError").innerHTML = "";
+				}
+	
+				if (isValid) {
+					alert("Book details saved successfully!");
+					//event.target.submit();
+				}
+				
+				return false; 
+			}
+	</script>
+	</div>
+  </body>
+</html>
